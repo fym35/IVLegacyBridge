@@ -1,0 +1,16 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "ivlegacy.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "InterfaceCoreMixin",
+        "JSONParserMixin",
+        "PackParserMixin"
+    ],
+    "client": [],
+    "server": [],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

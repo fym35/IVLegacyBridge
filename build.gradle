@@ -1,0 +1,88 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = '1.0.0'
+group = 'ivlegacy'
+
+base {
+    archivesName = 'ivlegacy'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+neoForge {
+    version = '21.1.253'
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        ivlegacy {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly files('libs/Immersive Vehicles-1.21.1-24.0.0.jar')
+    additionalRuntimeClasspath files('libs/Immersive Vehicles-1.21.1-24.0.0.jar')
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar) {
+    archiveBaseName = 'ivlegacy-runtime'
+    destinationDirectory = layout.buildDirectory.dir('libs/internal')
+    exclude 'ivlegacy/loader/**'
+    exclude 'META-INF/services/**'
+    manifest {
+        attributes(
+            'Implementation-Version': project.version,
+            'MixinConfigs': 'ivlegacy.mixins.json'
+        )
+    }
+}
+
+tasks.register('bundleJar', Jar) {
+    dependsOn tasks.named('jar')
+    archiveBaseName = 'ivlegacy'
+    archiveVersion = project.version
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from(sourceSets.main.output) {
+        include 'ivlegacy/loader/**'
+        include 'META-INF/services/**'
+    }
+    from(tasks.named('jar').flatMap { it.archiveFile }) {
+        into 'META-INF/ivlegacy'
+        rename { 'runtime.jar' }
+    }
+    manifest {
+        attributes(
+            'Implementation-Version': project.version,
+            'Automatic-Module-Name': 'ivlegacy.loader'
+        )
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn 'bundleJar'
+}

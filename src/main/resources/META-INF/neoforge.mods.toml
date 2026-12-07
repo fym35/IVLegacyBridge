@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "ivlegacy"
+version = "1.0.0"
+displayName = "Immersive Vehicles Legacy Bridge"
+description = '''
+Loads Immersive Vehicles packs from 1.12.2, 1.16.5, and 1.20.1 on 1.21.1 NeoForge.
+'''
+
+[[mixins]]
+config = "ivlegacy.mixins.json"
+
+[[dependencies.ivlegacy]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ivlegacy]]
+modId = "mts"
+type = "required"
+versionRange = "[24.0.0,)"
+ordering = "NONE"
+side = "BOTH"
